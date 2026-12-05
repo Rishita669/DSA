@@ -23,14 +23,47 @@ public class FunctionsP {
        }
        // Check a number is prime or not
        public static boolean isPrime(int p){
-        boolean isPrime = true;
-        for(int i=2; i<=p-1; i++){
+        if(p==2){
+            return true;
+        }
+        for(int i = 2; i<=Math.sqrt(p); i++){
             if(p%i==0){
-                isPrime = false;
-                break;
+                return false;
             }
         }
-        return isPrime;
+        return true;
+       }
+       // Print all primes in a range
+       public static void primesInRange(int pr){
+        for( int i=2; i<=pr; i++){
+            if(isPrime(i)){
+                System.out.println(i + " ");
+            }
+        }
+       }
+       // Convert a bim=nary to decimal
+       public static void binaryToDecimal(int bin){
+        int dec = 0;
+        int pow = 0;
+        while(bin>0){
+            int lastdigit = bin%10;
+            dec += (lastdigit*Math.pow(2,pow));
+            pow++;
+            bin=bin/10;
+        }
+        System.out.println("The decimal equivalent is: " + dec);
+       }
+       // Convert a decimal to binary
+       public static void decimalToBinary(int decimal){
+        int binary = 0;
+        int power = 0;
+        while(decimal>0){
+            int rem = decimal%2;
+            binary += (rem*Math.pow(10,power));
+            power++;
+            decimal = decimal/2;
+        }
+        System.out.println("The binary equivalent is: " + binary);
        }
        public static void main(String [] args){
             Scanner sc = new Scanner(System.in);
@@ -55,6 +88,15 @@ public class FunctionsP {
             else{
                 System.out.println("The number is not prime");
             }
+            System.out.print("Enter the range to print all primes: ");
+            int pr = sc.nextInt();
+            primesInRange(pr);
+            System.out.println("Enter the binary number to convert it into decimal: ");
+            int bin = sc.nextInt();
+            binaryToDecimal(bin);
+            System.out.println("Enter the decimal number to convert it into binary: ");
+            int decimal = sc.nextInt();
+            decimalToBinary(decimal);
        }
      
 }
