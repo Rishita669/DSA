@@ -41,7 +41,7 @@ public class FunctionsP {
             }
         }
        }
-       // Convert a bim=nary to decimal
+       // Convert a binary to decimal
        public static void binaryToDecimal(int bin){
         int dec = 0;
         int pow = 0;
